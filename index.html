@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Comunicación JSON</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="contenedor">
+      <h1>
+        Simulador de Comunicación JSON
+        <span class="simbolo-intercambio">⇄</span> Cliente ⇄ Servidor
+      </h1>
+
+      <section class="controles">
+        <div class="fila-control">
+          <label for="selectorUsuario">Usuario:</label>
+          <select id="selectorUsuario" disabled>
+            <option value="">Cargando usuarios...</option>
+          </select>
+        </div>
+
+        <div class="fila-control">
+          <label for="selectorClave">Campo:</label>
+          <select id="selectorClave">
+            <!-- Se rellena dinámicamente -->
+          </select>
+
+          <div id="selectoresAnidados" class="selectores-anidados"></div>
+
+          <label for="tipoEdicion">Modificar:</label>
+          <select id="tipoEdicion">
+            <option value="valor">Valor</option>
+            <option value="clave">Nombre de Clave</option>
+          </select>
+
+          <input
+            type="text"
+            id="campoNuevoValor"
+            placeholder="Nuevo valor / nombre de clave"
+          />
+        </div>
+
+        <div class="fila-control">
+          <label for="selectorDireccion">Dirección:</label>
+          <div class="direction-selector">
+            <select id="selectorDireccion">
+              <option value="cliente-servidor">Cliente → Servidor</option>
+              <option value="servidor-cliente">Servidor → Cliente</option>
+            </select>
+            <button class="btn-enviar" onclick="sincronizarDatos()">Sincronizar</button>
+            <button class="btn-aplicar" onclick="modificarEstructuraJSON()">Aplicar Cambios</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="paneles">
+        <div class="panel">
+          <div class="cabecera-panel">
+            <span class="titulo-panel">CLIENTE</span>
+          </div>
+          <div class="contenido-panel">
+            <div class="lista-acciones" id="clienteAcciones"></div>
+            <div class="message-log" id="logCliente"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="cabecera-panel">
+            <span class="titulo-panel">SERVIDOR</span>
+          </div>
+          <div class="contenido-panel">
+            <div class="lista-acciones" id="servidorAcciones"></div>
+            <div class="message-log" id="logServidor"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="estados">
+        <div class="caja-estado">
+          <div class="titulo-estado">Estado del Cliente</div>
+          <pre class="visualizador-json" id="visualizadorCliente"></pre>
+        </div>
+
+        <div class="caja-estado">
+          <div class="titulo-estado">Estado del Servidor</div>
+          <pre class="visualizador-json" id="visualizadorServidor"></pre>
+        </div>
+      </section>
+
+      <!-- Elementos auxiliares -->
+      <textarea id="entradaJSON" class="oculto-visualmente"></textarea>
+      <pre id="salidaConsola" class="oculto-visualmente"></pre>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
